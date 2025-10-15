@@ -5,8 +5,10 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -48,6 +50,14 @@ public class Server implements Initializable {
             DataInputStream dataInputStream = new DataInputStream(socket.getInputStream());
             while(true){
                 String message = dataInputStream.readUTF();
+                if(message.equals("IMAGE")){
+                    int length=dataInputStream.readInt();
+                    byte[] imageBytes=new byte[length];
+                    dataInputStream.readFully(imageBytes);
+                    ByteArrayInputStream bais = new ByteArrayInputStream(imageBytes);
+                    Image image=new Image(bais);
+                    imageView.setImage(image);
+                }
                 txtArea.appendText(message + "\n");
 
             }
